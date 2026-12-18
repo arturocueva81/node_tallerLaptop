@@ -44,6 +44,30 @@ app.get('/laptops/:id', (req, res) => {
     }
 });
 
+//MODIFICAR
+app.put('/laptops/:id', (req, res) => {
+    const id = req.params.id;
+
+    console.log("Código recibido por URL: " + id);
+    console.log("Actualizando el registro de la laptop con id: " + id);
+
+    const laptopEncontrada = laptops.find(laptop => laptop.id == id);
+
+    if (laptopEncontrada) {
+        laptopEncontrada.marca = req.body.marca;
+        laptopEncontrada.procesador = req.body.procesador;
+        laptopEncontrada.memoria = req.body.memoria;
+        laptopEncontrada.disco = req.body.disco;
+
+        console.log("Registro actualizado correctamente:");
+        console.log(laptopEncontrada);
+
+        res.send(laptopEncontrada);
+    } else {
+        return res.status(404).json({ "mensaje": "Laptop no encontrada" });
+    }
+});
+
 
 // definicion del puerto 
 app.listen(PUERTO, () => {
