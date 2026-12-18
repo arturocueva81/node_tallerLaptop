@@ -68,6 +68,24 @@ app.put('/laptops/:id', (req, res) => {
     }
 });
 
+//ELIMINAR
+app.delete('/laptops/:id', (req, res) => {
+    const id = req.params.id;
+
+    console.log("Código recibido por URL: " + id);
+    console.log("Eliminando la laptop con id: " + id);
+
+    const indice = laptops.findIndex(laptop => laptop.id == id);
+
+    if (indice !== -1) {
+        laptops.splice(indice, 1);
+        console.log("Laptop eliminada. Laptops restantes: " + laptops.length);
+        res.status(200).send();
+    } else {
+        return res.status(404).json({ "mensaje": "Laptop no encontrada" });
+    }
+});
+
 
 // definicion del puerto 
 app.listen(PUERTO, () => {
