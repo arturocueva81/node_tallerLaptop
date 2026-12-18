@@ -25,6 +25,26 @@ app.post('/laptops', (req, res) => {
     res.send(req.body);
 });
 
+//LEER TODAS LAS LAPTOPS REGISTRADAS
+app.get('/laptops', (req, res) => {
+    console.log("Consultar todas las laptops");
+    res.send(laptops);
+});
+
+//LEER POR ID
+app.get('/laptops/:id', (req, res) => {
+    const id = req.params.id;
+    console.log("Consultar laptop por ID");
+    const laptopEncontrada = laptops.find(laptop => laptop.id == id);
+    console.log(laptopEncontrada);
+    if (laptopEncontrada) {
+        res.send(laptopEncontrada);
+    } else {
+        return res.status(404).json({ "mensaje": "Laptop no encontrada" });
+    }
+});
+
+
 // definicion del puerto 
 app.listen(PUERTO, () => {
     console.log("Servidor iniciado correctamente en el puerto: " + PUERTO);
